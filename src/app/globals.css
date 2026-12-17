@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-cormorant);
+  --font-mono: var(--font-jetbrains);
+
+  /* Landing (Solenne) palette */
+  --color-ivory: #faf7f2;
+  --color-sand: #f1e9de;
+  --color-champagne: #c8a97e;
+  --color-champagne-deep: #a8865a;
+  --color-espresso: #2b2024;
+  --color-mauve: #8c6f76;
+  --color-blush: #ead6d0;
+
+  /* Console palette */
+  --color-ink: #070a10;
+  --color-panel: #0e131c;
+  --color-panel-2: #121926;
+  --color-line: #1e2635;
+  --color-line-2: #2a3446;
+  --color-dim: #8a96aa;
+  --color-soft: #c7d0dd;
+  --color-gold: #d9b779;
+  --color-ok: #34d399;
+  --color-ai: #a78bfa;
+  --color-sms: #38bdf8;
+  --color-warn: #fbbf24;
+  --color-bad: #fb7185;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin, quiet scrollbars for the dense console panels */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #2a3446 transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #2a3446;
+  border-radius: 6px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgb(217 183 121 / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(217 183 121 / 0);
+  }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.2s ease-out 2;
+}
+
+@keyframes typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+.typing-dot {
+  animation: typing 1.1s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+.shimmer {
+  background: linear-gradient(90deg, transparent, rgb(167 139 250 / 0.18), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

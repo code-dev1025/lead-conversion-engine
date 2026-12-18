@@ -39,6 +39,16 @@ For Gmail: turn on 2-Step Verification, then create an app password at myaccount
 
 Only people who fill in the form or the booking page themselves get real email. The simulated test leads and the dormant reactivation list never do, and the daily limit stops a public demo from being used to send spam. Every email carries a short note that the business is fictional; edit `src/lib/email.ts` when you re-skin it for a real business.
 
+### Real texts on Telegram in simulation mode
+
+The texts the automation sends (the instant reply, follow-ups, booking confirmation, reminders and every AI answer) can also reach a real phone through a Telegram bot, and whatever the person writes to the bot goes to the AI. It is free and needs no approval.
+
+1. In Telegram, open @BotFather, send `/newbot`, pick a name and a username ending in `bot`, and copy the token it gives you.
+2. Set `TELEGRAM_BOT_TOKEN=<that token>` and deploy.
+3. Open `https://<your-site>/api/telegram?setup=1&key=<CONSOLE_KEY>` once. It connects the bot to the site and shows the bot's username.
+
+After filling in the form (or booking online), the thank-you page shows a "Get my messages on Telegram" button. Tapping it opens the bot, links that chat to the person's lead, and replays the texts sent so far. Only people who use the form get real messages; the simulated leads never do.
+
 In live mode GoHighLevel sends all emails and texts instead.
 
 ## Live mode (GoHighLevel)

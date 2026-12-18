@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, CalendarCheck2, CalendarPlus, Check, Clock3, Loader2, MapPin, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarCheck2, CalendarPlus, Check, Clock3, Loader2, MapPin, Send, Sparkles } from "lucide-react";
 import { BUSINESS, TREATMENTS, type TreatmentId } from "@/lib/business";
 import { fmtDay, fmtSlot, fmtTime } from "@/lib/time";
 
@@ -57,6 +57,7 @@ export function BookingFlow() {
   const [slots, setSlots] = useState<Slot[]>([]);
   const [live, setLive] = useState(false);
   const [realEmail, setRealEmail] = useState(false);
+  const [telegramBot, setTelegramBot] = useState<string | null>(null);
   const [step, setStep] = useState<Step>({ kind: "loading" });
   const [day, setDay] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -75,7 +76,10 @@ export function BookingFlow() {
     const id = new URLSearchParams(window.location.search).get("lead");
     fetch("/api/health")
       .then((r) => r.json())
-      .then((h) => setRealEmail(Boolean(h.realEmail)))
+      .then((h) => {
+        setRealEmail(Boolean(h.realEmail));
+        setTelegramBot(h.telegramBot ?? null);
+      })
       .catch(() => {});
     fetchBooking(id)
       .then(apply)
@@ -194,6 +198,16 @@ export function BookingFlow() {
             : "Your confirmation and reminders are on their way by text and email."}
         </p>
         <div className="flex flex-wrap justify-center gap-3">
+          {telegramBot && !live && leadId && (
+            <a
+              href={`https://t.me/${telegramBot}?start=${leadId}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#229ED9] px-5 py-3 text-sm font-medium text-white hover:bg-[#1c8cc2]"
+            >
+              <Send className="size-4" /> Get my texts on Telegram
+            </a>
+          )}
           <a
             href={googleCalendarUrl(step.slot)}
             target="_blank"

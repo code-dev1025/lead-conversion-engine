@@ -33,7 +33,7 @@ Open http://localhost:3000/console → **Launch a test lead** → *Ideal client*
 
 To use AI for the conversations, put a key in `.env.local` (see `.env.example`): `GEMINI_API_KEY` (free, from aistudio.google.com/apikey) or `ANTHROPIC_API_KEY` (Claude, paid). Then pick the model from the AI menu in the console's top bar. Without a key, the built-in rules engine runs the same playbook.
 
-To have the emails arrive in real inboxes while you test in simulation mode, set `SMTP_USER` and `SMTP_PASS` (a Gmail app password works). See [docs/05-run-and-deploy.md](docs/05-run-and-deploy.md).
+To have the emails arrive in real inboxes while you test in simulation mode, set `SMTP_USER` and `SMTP_PASS` (a Gmail app password works). To have the texts and the AI chat reach a real phone, set `TELEGRAM_BOT_TOKEN` (a free Telegram bot). See [docs/05-run-and-deploy.md](docs/05-run-and-deploy.md).
 
 ## Two modes
 
@@ -41,7 +41,7 @@ To have the emails arrive in real inboxes while you test in simulation mode, set
 |---|---|---|
 | Turns on when | default | `GHL_PRIVATE_TOKEN` + `GHL_LOCATION_ID` are set |
 | Workflows WF1–WF8 | emulated in-process (compressed time) | real GHL workflows |
-| Messages | phone/inbox mock in the console (emails can also go to real inboxes over SMTP) | real SMS / Live Chat / email through GHL |
+| Messages | phone/inbox mock in the console (emails can also go to real inboxes over SMTP, and texts to a real phone over Telegram) | real SMS / Live Chat / email through GHL |
 | AI | same engine | same engine, reading and writing GHL |
 
 The test scenarios always run simulated, even in live mode, so you can demo edge cases alongside a real lead.
@@ -64,6 +64,7 @@ src/lib/business.ts        business profile, treatments, prices (re-skin for a n
 src/lib/templates.ts       all automated message copy
 src/lib/calendar.ts        opening hours and bookable times (simulation)
 src/lib/email.ts           real email delivery (SMTP) with calendar invites
+src/lib/telegram.ts        real texts over a Telegram bot; replies arrive at /api/telegram
 src/lib/shared.ts          shared state in Redis for multi-instance hosts (Vercel)
 src/lib/scoring.ts         eligibility rules + 0–100 lead score
 src/lib/ai/                AI brain (Claude or any OpenAI-compatible API such as Gemini), prompts, rate limiter, offline fallback, personas
@@ -80,7 +81,7 @@ docs/                      GHL build kit (start with 01-ghl-setup.md)
 2. [The eight workflows](docs/02-workflows.md)
 3. [AI agent configuration](docs/03-conversation-ai.md)
 4. [Message templates](docs/04-message-templates.md)
-5. [Running and deploying](docs/05-run-and-deploy.md) (local, Vercel, a Node server; real email)
+5. [Running and deploying](docs/05-run-and-deploy.md) (local, Vercel, a Node server; real email and Telegram)
 
 ## Scripts
 

@@ -218,6 +218,8 @@ export interface Lead {
   lastOfferedSlots?: SlotRef[];
   /** Mode the lead was created in (a live GHL lead vs a simulated one). */
   origin: "simulation" | "live";
+  /** Demo: Telegram chat the person connected, so their texts also arrive there. */
+  telegramChatId?: number;
 }
 
 export type AiProvider = "claude" | "compat" | "scripted";

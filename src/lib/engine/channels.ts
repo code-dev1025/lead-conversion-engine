@@ -8,6 +8,7 @@ import { BUSINESS } from "../business";
 import { store } from "../store";
 import { ghl } from "../ghl/client";
 import { deliverEmail, wantsRealEmail, type CalendarInvite } from "../email";
+import { sendTelegram, wantsRealTelegram } from "../telegram";
 import { track } from "../background";
 import { channelOf, type Lead, type Sender, type WorkflowId } from "../types";
 
@@ -46,6 +47,15 @@ export async function sendSms(lead: Lead, body: string, opts: SendOpts = {}) {
     }
   }
   store.addMessage({ leadId: lead.id, direction: "out", channel, sender, body, workflow: opts.workflow, ghlMessageId });
+  // Demo: a real person who connected Telegram on the thank-you page also gets the text there.
+  const chatId = store.lead(lead.id)?.telegramChatId ?? lead.telegramChatId;
+  if (!live && chatId && wantsRealTelegram(lead)) {
+    void track(
+      sendTelegram(chatId, body).then((r) => {
+        if (!r.ok) store.log(lead.id, "warning", "Telegram message could not be sent", { detail: r.note, workflow: opts.workflow });
+      }),
+    );
+  }
 }
 
 export async function sendEmail(lead: Lead, mail: { subject: string; body: string; invite?: CalendarInvite }, opts: SendOpts = {}) {

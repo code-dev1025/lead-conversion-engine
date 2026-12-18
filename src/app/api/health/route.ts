@@ -3,6 +3,7 @@ import { config } from "@/lib/config";
 import { engineLabel } from "@/lib/ai/brain";
 import { json } from "@/lib/http";
 import { emailConfig } from "@/lib/email";
+import { botUsername } from "@/lib/telegram";
 
 export async function GET() {
   await connection();
@@ -12,6 +13,7 @@ export async function GET() {
     ai: engineLabel(),
     aiReplyMode: config.aiReplyMode,
     realEmail: config.mode !== "live" && emailConfig.enabled,
+    telegramBot: config.mode !== "live" ? await botUsername() : null,
     ghl: {
       tokenSet: Boolean(config.ghl.token),
       locationSet: Boolean(config.ghl.locationId),
